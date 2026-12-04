@@ -41,6 +41,7 @@ on:
   push:
     paths:
       - '.github/workflows/cloud-narrate.yml'
+      - 'cloud/generate.py'
 permissions:
   contents: read
 jobs:
