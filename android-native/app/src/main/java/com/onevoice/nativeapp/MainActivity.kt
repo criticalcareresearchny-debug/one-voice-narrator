@@ -151,6 +151,22 @@ class MainActivity : Activity() {
         val settings = getSharedPreferences("settings", MODE_PRIVATE)
         narrator.setSelection(settings.getInt("voice", 0).coerceIn(options.indices))
         content.addView(narrator, LinearLayout.LayoutParams(-1, -2))
+        val santaSampleButton = button("🎅 Try Santa's voice (sample script)", false)
+        content.addView(santaSampleButton, LinearLayout.LayoutParams(-1, -2).apply {
+            topMargin = dp(9)
+        })
+        santaSampleButton.setOnClickListener {
+            if (script.text.isNotBlank()) {
+                android.app.AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Replace the current script?")
+                    .setMessage("This short Santa sample replaces the current script. Save any narration you want to keep before continuing.")
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Use Santa sample") { _, _ -> insertSantaSample() }
+                    .show()
+            } else {
+                insertSantaSample()
+            }
+        }
 
         content.addView(text("Narration speed", 16f, ink, true).also { spacing(it, 18, 4) })
         speedLabel = text("1.00× — Normal", 15f, mint, true)
@@ -404,6 +420,16 @@ class MainActivity : Activity() {
         } catch (_: Exception) {
             toast("Cannot open GitHub. Try opening github.com in Chrome.")
         }
+    }
+
+    private fun insertSantaSample() {
+        val santaIndex = VoiceCatalog.voices.indexOfFirst { VoiceCatalog.isSanta(it) }
+        if (santaIndex >= 0) narrator.setSelection(santaIndex)
+        script.setText("Ho, ho, ho! Merry Christmas! Santa Claus here, bringing cheer from the North Pole. " +
+            "I hope you've been very good this year! Ho, ho, ho!")
+        script.setSelection(0)
+        name.setText("santa-voice-sample")
+        toast("Santa is selected. Tap Generate MP3 to hear the sample.")
     }
 
     private fun speedFactor(): Float = 0.70f + speed.progress * 0.05f

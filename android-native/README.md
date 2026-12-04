@@ -98,3 +98,20 @@ or host an unauthenticated API itself. For a one-click One Voice-issued
 token, a separate authenticated gateway with a secure token registry would
 be required. The existing public GitHub workflow means scripts/artifacts
 may be publicly accessible.
+
+## Santa Claus narration voice (0.1.3 beta)
+
+The seventh narrator is **🎅 Santa Claus — warm, deep male**. This is an
+English Santa-style preset built from Kokoro's existing expressive American
+male speaker (Fenrir) plus a gentle down-pitch/warmth effect. It is not a
+separate trained actor voice or a reproduction of a specific real performer.
+Existing Heart, Bella, Michael, Fenrir, Emma, and George remain unchanged.
+Speed adjustment, local background rendering, and API Connect are preserved.
+
+Select Santa from the narrator list, enter your Christmas narration, and
+generate your MP3. The sample button fills in a short "Ho, ho, ho!"
+demonstration and explicitly confirms before replacing an existing script.
+The app never injects Christmas phrases into arbitrary user narration.
+
+Cloud API clients can request `voice: "santa_claus"` through the same
+GitHub workflow once its Santa voice support is deployed.

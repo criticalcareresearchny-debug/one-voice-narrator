@@ -143,11 +143,15 @@ class NarrationService : Service() {
                     if (cancel.get()) break
                     val section = sections[i]
                     status("Generating " + (i + 1) + " of " + sections.size + " sections", (i * 100 / sections.size))
-                    val audio = engine.generate(section.first, sid = voice.speakerId, speed = speed)
+                    // Santa is a warm, lower-pitched variant of the Fenrir male
+                    // voice; it still respects the user's narration speed.
+                    val effectiveSpeed = VoiceStyleProcessor.synthesisSpeed(speed, voice)
+                    val audio = engine.generate(section.first, sid = voice.speakerId, speed = effectiveSpeed)
                     if (audio.sampleRate != sampleRate || audio.samples.isEmpty()) {
                         throw IllegalStateException("The speech engine produced invalid audio.")
                     }
-                    mp3.append(audio.samples)
+                    val styledSamples = VoiceStyleProcessor.process(audio.samples, voice.pitchRatio)
+                    mp3.append(styledSamples)
                     if (section.second > 0) mp3.silence(section.second, sampleRate)
                     status("Generated " + (i + 1) + " of " + sections.size + " sections", ((i + 1) * 100 / sections.size))
                 }
