@@ -1,59 +1,58 @@
-name: Publish One Voice Santa APK and voice sample
+name: Publish One Voice Older Santa beta APK and preview
 on:
-  workflow_run:
-    workflows: ["Build One Voice Native APK"]
-    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-native-apk-release.yml'
   workflow_dispatch:
 permissions:
   contents: write
   actions: read
 jobs:
   publish:
-    # Publish only the verified Santa build, never an older APK or failed job.
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == '452a8acf489483ca972446fd332c2522be280ac8') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Retrieve compiled Santa Narration APK
+      - name: Retrieve verified mature Santa APK
         uses: actions/download-artifact@v4
         with:
           name: OneVoice-Native-Android-APK
-          run-id: 47254898167
+          run-id: 47256018751
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: release-assets
-      - name: Retrieve Santa MP3 generated on the cloud
+      - name: Retrieve dedicated am_santa test MP3
         uses: actions/download-artifact@v4
         with:
-          name: onevoice-mp3-47254748014
-          run-id: 47254748014
+          name: onevoice-mp3-47255962888
+          run-id: 47255962888
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: release-assets/demo
-      - name: Verify and prepare direct downloads
+      - name: Inspect and name the release files
         run: |
           set -euo pipefail
           test -s release-assets/app-debug.apk
-          APK_BYTES=$(wc -c < release-assets/app-debug.apk)
-          echo "APK size: ${APK_BYTES}"
-          test "$APK_BYTES" -gt 150000000
-          mv release-assets/app-debug.apk release-assets/OneVoice-Native-Santa-API-Connect.apk
+          BYTES=$(wc -c < release-assets/app-debug.apk)
+          echo "APK size: ${BYTES}"
+          test "$BYTES" -gt 150000000
+          mv release-assets/app-debug.apk release-assets/OneVoice-Native-Old-Santa-0.1.4.apk
           SAMPLE=$(find release-assets/demo -type f -name '*.mp3' -print -quit)
           test -n "$SAMPLE"
           test -s "$SAMPLE"
-          cp "$SAMPLE" release-assets/Santa-Voice-Sample.mp3
-          sha256sum release-assets/OneVoice-Native-Santa-API-Connect.apk
-          sha256sum release-assets/Santa-Voice-Sample.mp3
-      - name: Publish APK and Santa sample as GitHub release
+          cp "$SAMPLE" release-assets/Santa-Older-Voice-Preview.mp3
+          sha256sum release-assets/OneVoice-Native-Old-Santa-0.1.4.apk
+          sha256sum release-assets/Santa-Older-Voice-Preview.mp3
+      - name: Publish permanent GitHub downloads
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          tag="onevoice-native-santa-v0.1.3-beta4"
-          assets=(release-assets/OneVoice-Native-Santa-API-Connect.apk release-assets/Santa-Voice-Sample.mp3)
+          tag="onevoice-native-old-santa-v0.1.4-beta5"
+          assets=(release-assets/OneVoice-Native-Old-Santa-0.1.4.apk release-assets/Santa-Older-Voice-Preview.mp3)
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$tag" "${assets[@]}" --clobber --repo "$GITHUB_REPOSITORY"
           else
             gh release create "$tag" "${assets[@]}" \
               --repo "$GITHUB_REPOSITORY" \
-              --title "One Voice Native — Santa Claus voice (beta 0.1.3)" \
-              --notes "Adds Santa Claus as a seventh warm, deep male English narration preset, built from the existing expressive Kokoro Fenrir male voice with gentle bass and pitch styling. Includes a short Ho, ho, ho! sample you can listen to before installing. Existing six English voices, speed slider, background MP3 generation, and API token controls remain. Cloud narration accepts voice santa_claus. This beta is compiled and tested in GitHub Actions; actual Santa audio in the Android APK requires testing on a phone. This is a new debug-signed build and may require uninstalling the old One Voice Native app before installing, after saving any scripts. MP3 files under Downloads stay separate."
+              --title "One Voice Native 0.1.4 — Older Santa voice" \
+              --notes "Corrected Santa narration from Kokoro Fenrir imitation to the ACTUAL Santa-specific am_santa speaker (ID 19). This elderly-style preset uses slower 0.84x synthesis and gentle 0.94x pitch drop for a deeper, more deliberate voice. Includes the matching Santa MP3 preview. Existing six voices, API token management controls, local MP3 export and Android background narration are preserved. Beta signed with GitHub debug key; installing over earlier APK may fail because signing keys differ. Back up scripts before uninstalling prior One Voice Native. Downloaded MP3 recordings are separate and should remain. The cloud sample passed; physical Samsung audio quality has not yet been verified."
           fi
