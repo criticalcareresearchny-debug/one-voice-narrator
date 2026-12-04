@@ -21,6 +21,7 @@ VOICES = {
     "af_heart": "en-us", "af_bella": "en-us",
     "am_michael": "en-us", "am_fenrir": "en-us",
     "bf_emma": "en-gb", "bm_george": "en-gb",
+    "santa_claus": "en-us",
 }
 MAX_SCRIPT_CHARS = 50000
 SECTION_CHARS = 230
@@ -108,6 +109,26 @@ def segments(text: str, maximum: int = SECTION_CHARS):
     return result
 
 
+def santa_style(samples: np.ndarray) -> np.ndarray:
+    """Deepen the warm Santa preset without changing the written narration.
+
+    The same expressive male voice (am_fenrir) is used on Android.
+    Lower playback pitch by about two semitones and add mild low-pass warmth.
+    This does not claim to be a separately trained Santa actor voice.
+    """
+    ratio = 0.88
+    if samples.size == 0:
+        return samples
+    positions = np.minimum(np.arange(int(np.ceil(samples.size / ratio)), dtype=np.float64) * ratio,
+                           samples.size - 1)
+    shifted = np.interp(positions, np.arange(samples.size), samples).astype(np.float32)
+    # Small FIR blend for warmth; preserves consonants and handles short clips.
+    padded = np.pad(shifted, (2, 2), mode="edge")
+    smooth = (padded[:-4] + 4 * padded[1:-3] + 6 * padded[2:-2] +
+              4 * padded[3:-1] + padded[4:]) / 16.0
+    return np.clip(0.84 * shifted + 0.16 * smooth, -1.0, 1.0).astype(np.float32)
+
+
 def run():
     text, voice, speed, filename = checked_settings()
     chunks = segments(text)
@@ -125,12 +146,17 @@ def run():
         subtype="PCM_16", format="WAV"
     ) as wav:
         for index, (chunk, pause) in enumerate(chunks, start=1):
-            samples, rate = tts.create(chunk, voice=voice, speed=speed, lang=VOICES[voice])
+            base_voice = "am_fenrir" if voice == "santa_claus" else voice
+            base_speed = min(1.5, speed * 1.10) if voice == "santa_claus" else speed
+            samples, rate = tts.create(chunk, voice=base_voice, speed=base_speed,
+                                       lang=VOICES[voice])
             if rate != 24000:
                 raise RuntimeError(f"Unexpected Kokoro sample rate: {rate}")
             samples = np.asarray(samples, dtype=np.float32).reshape(-1)
             if samples.size == 0:
                 raise RuntimeError("Speech engine generated an empty segment.")
+            if voice == "santa_claus":
+                samples = santa_style(samples)
             wav.write(samples)
             silence_frames = int(24000 * pause)
             if silence_frames:

@@ -52,7 +52,7 @@ Content-Type: application/json
 
 - `text`: 1 to 50,000 characters per job in the processor.
 - `voice`: `af_heart`, `af_bella`, `am_michael`, `am_fenrir`,
-  `bf_emma`, `bm_george`.
+  `bf_emma`, `bm_george`, `santa_claus` (deep festive male style).
 - `speed`: 0.70 to 1.50.
 - `filename`: the desired name without the `.mp3` extension.
 - `request_id`: optional identifier to match the narration request.

@@ -9,7 +9,8 @@
  * This gateway deliberately refuses to submit narration to a public repo.
  */
 const VOICES = Object.freeze([
-  "af_heart", "af_bella", "am_michael", "am_fenrir", "bf_emma", "bm_george"
+  "af_heart", "af_bella", "am_michael", "am_fenrir", "bf_emma", "bm_george",
+  "santa_claus"
 ]);
 const VOICE_SET = new Set(VOICES);
 const MAX_CHARS = 45_000;

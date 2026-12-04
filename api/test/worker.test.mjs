@@ -71,7 +71,7 @@ test("health is available, but the rest requires a Bearer token",async()=>{
  assert.equal(wrong.status,401);
  const yes=await worker.fetch(req("/v1/voices"),secrets);
  assert.equal(yes.status,200);
- assert.equal((await yes.json()).voices.length,6);
+ assert.equal((await yes.json()).voices.length,7);
 });
 
 test("new narration dispatches to private or explicitly approved public GitHub repository",async()=>{
@@ -105,6 +105,19 @@ test("new narration dispatches to private or explicitly approved public GitHub r
    }),{...secrets,ALLOW_PUBLIC_PROCESSOR:"true"});
    assert.equal(response.status,202);
    assert.equal(publicApproved.records.filter(x=>x.method==="POST").length,1);
+ });
+});
+
+
+test("Santa Claus preset is accepted by token API",async()=>{
+ const mock=mocks();
+ await withMock(mock,async()=>{
+   const res=await worker.fetch(req("/v1/narrations",{
+     method:"POST",body:JSON.stringify({text:"Ho, ho, ho! Merry Christmas!",voice:"santa_claus",speed:0.95})
+   }),secrets);
+   assert.equal(res.status,202);
+   const submitted=mock.records.find(r=>r.method==="POST");
+   assert.equal(JSON.parse(submitted.body).inputs.voice,"santa_claus");
  });
 });
 

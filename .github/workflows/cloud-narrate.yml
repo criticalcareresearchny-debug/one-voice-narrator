@@ -21,6 +21,7 @@ on:
           - am_fenrir
           - bf_emma
           - bm_george
+          - santa_claus
       speed:
         description: 'Narration speed (0.70 to 1.50)'
         required: true
