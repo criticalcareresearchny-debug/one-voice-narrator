@@ -10,8 +10,8 @@ data class Narrator(
 )
 
 object VoiceCatalog {
-    // Kokoro 1.0 speaker IDs. Santa is a NEW STYLE PRESET based on the
-    // existing am_fenrir English male speaker, not an invented model voice.
+    // Kokoro 1.0 speaker IDs (0-53). This model ALREADY contains the genuine
+    // American male Santa voice am_santa at speaker ID 19.
     val voices = listOf(
         Narrator("Heart — US female", "af_heart", 3),
         Narrator("Bella — US female", "af_bella", 2),
@@ -19,8 +19,8 @@ object VoiceCatalog {
         Narrator("Fenrir — US male", "am_fenrir", 14),
         Narrator("Emma — British female", "bf_emma", 21),
         Narrator("George — British male", "bm_george", 26),
-        Narrator("🎅 Santa Claus — warm, deep male", "santa_claus", 14,
-            pitchRatio = 0.88f, synthesisSpeedMultiplier = 1.10f)
+        Narrator("🎅 Santa Claus — older, deep and slow", "santa_claus", 19,
+            pitchRatio = 0.94f, synthesisSpeedMultiplier = 0.84f)
     )
 
     const val SANTA_CODE = "santa_claus"
