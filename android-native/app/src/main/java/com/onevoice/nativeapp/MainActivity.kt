@@ -151,7 +151,7 @@ class MainActivity : Activity() {
         val settings = getSharedPreferences("settings", MODE_PRIVATE)
         narrator.setSelection(settings.getInt("voice", 0).coerceIn(options.indices))
         content.addView(narrator, LinearLayout.LayoutParams(-1, -2))
-        val santaSampleButton = button("🎅 Try Santa's voice (sample script)", false)
+        val santaSampleButton = button("🎅 Preview the older Santa voice", false)
         content.addView(santaSampleButton, LinearLayout.LayoutParams(-1, -2).apply {
             topMargin = dp(9)
         })
@@ -425,8 +425,9 @@ class MainActivity : Activity() {
     private fun insertSantaSample() {
         val santaIndex = VoiceCatalog.voices.indexOfFirst { VoiceCatalog.isSanta(it) }
         if (santaIndex >= 0) narrator.setSelection(santaIndex)
-        script.setText("Ho, ho, ho! Merry Christmas! Santa Claus here, bringing cheer from the North Pole. " +
-            "I hope you've been very good this year! Ho, ho, ho!")
+        script.setText("Ho... ho... ho! Well, hello there, my dear friend. It's Santa Claus, " +
+            "speaking to you from the North Pole. I hope you've been very good this year! " +
+            "Ho... ho... ho!")
         script.setSelection(0)
         name.setText("santa-voice-sample")
         toast("Santa is selected. Tap Generate MP3 to hear the sample.")
