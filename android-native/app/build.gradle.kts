@@ -9,8 +9,8 @@ android {
         applicationId = "com.onevoice.nativeapp"
         minSdk = 29
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.1.3-beta"
+        versionCode = 5
+        versionName = "0.1.4-beta"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
     buildTypes {
