@@ -101,7 +101,7 @@ may be publicly accessible.
 
 ## Santa Claus narration voice (0.1.3 beta)
 
-The seventh narrator is **🎅 Santa Claus — warm, deep male**. This is an
+The seventh narrator is **🎅 Santa Claus — older, deep and slow**. This is an
 English Santa-style preset built from Kokoro's existing expressive American
 male speaker (Fenrir) plus a gentle down-pitch/warmth effect. It is not a
 separate trained actor voice or a reproduction of a specific real performer.
@@ -115,3 +115,7 @@ The app never injects Christmas phrases into arbitrary user narration.
 
 Cloud API clients can request `voice: "santa_claus"` through the same
 GitHub workflow once its Santa voice support is deployed.
+
+## Native Santa correction — 0.1.4 beta
+
+The previous 0.1.3 beta Santa option used the Fenrir speaker (ID 14) and a pitch filter. This could sound too young. The official Kokoro 1.0 model bundled in the APK already includes **am_santa (speaker ID 19)**, so the updated Santa option now uses the actual Santa-character voice at a deliberate 0.84× synthesis rate plus gentle 0.94× pitch lowering. User speed still adjusts relative to this preset. No additional ONNX model download, subscription, or API charge is necessary. A sample MP3 from the same voice is published with the new release. This is not a cloned recording of a real performer; the perceived age is subjective.
