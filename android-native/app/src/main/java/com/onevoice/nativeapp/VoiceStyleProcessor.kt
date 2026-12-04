@@ -6,9 +6,9 @@ import kotlin.math.min
 /**
  * Lightweight native-device styling for the Santa Claus narration preset.
  *
- * The Kokoro source voice remains an English male (am_fenrir). We lower
- * its perceived pitch, slightly warm the timbre, and compensate some of
- * the slower playback by raising TTS synthesis rate beforehand.
+ * The actual am_santa speaker (ID 19) supplies the Santa character voice,
+ * not a Fenrir imitation. We add a gentle pitch drop and a slower
+ * synthesis speed for deliberate, older-sounding delivery.
  *
  * This is not a cloned voice, a separate pretrained actor, or a voice model.
  * Sample text (including "Ho, ho, ho!") is read faithfully as written.
