@@ -143,8 +143,9 @@ class NarrationService : Service() {
                     if (cancel.get()) break
                     val section = sections[i]
                     status("Generating " + (i + 1) + " of " + sections.size + " sections", (i * 100 / sections.size))
-                    // Santa is a warm, lower-pitched variant of the Fenrir male
-                    // voice; it still respects the user's narration speed.
+                    // The new Santa preset uses Kokoro's actual am_santa
+                    // speaker 19, with natural slower pacing; the slider
+                    // still controls relative narration speed.
                     val effectiveSpeed = VoiceStyleProcessor.synthesisSpeed(speed, voice)
                     val audio = engine.generate(section.first, sid = voice.speakerId, speed = effectiveSpeed)
                     if (audio.sampleRate != sampleRate || audio.samples.isEmpty()) {
