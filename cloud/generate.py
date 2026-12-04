@@ -36,8 +36,9 @@ def checked_settings():
     inputs = payload.get("inputs") or {}
     if not isinstance(inputs, dict):
         raise ValueError("Invalid workflow event inputs.")
-    sample = ("Ho, ho, ho! Merry Christmas! Santa Claus here, bringing "
-              "warm wishes from the North Pole. Ho, ho, ho!")
+    sample = ("Ho... ho... ho! Well, hello there, my dear friend. "
+              "It's Santa Claus, speaking to you from the North Pole. "
+              "Have you been very good this year? Ho... ho... ho!")
     raw = inputs.get("text", "")
     if not raw and os.environ.get("GITHUB_EVENT_NAME") == "push":
         raw = sample
@@ -113,11 +114,10 @@ def segments(text: str, maximum: int = SECTION_CHARS):
 def santa_style(samples: np.ndarray) -> np.ndarray:
     """Deepen the warm Santa preset without changing the written narration.
 
-    The same expressive male voice (am_fenrir) is used on Android.
-    Lower playback pitch by about two semitones and add mild low-pass warmth.
-    This does not claim to be a separately trained Santa actor voice.
+    Uses Kokoro's dedicated male am_santa voice (native ID 19), with a
+    gentle pitch reduction for an older, more resonant character.
     """
-    ratio = 0.88
+    ratio = 0.94
     if samples.size == 0:
         return samples
     positions = np.minimum(np.arange(int(np.ceil(samples.size / ratio)), dtype=np.float64) * ratio,
@@ -147,8 +147,8 @@ def run():
         subtype="PCM_16", format="WAV"
     ) as wav:
         for index, (chunk, pause) in enumerate(chunks, start=1):
-            base_voice = "am_fenrir" if voice == "santa_claus" else voice
-            base_speed = min(1.5, speed * 1.10) if voice == "santa_claus" else speed
+            base_voice = "am_santa" if voice == "santa_claus" else voice
+            base_speed = max(0.70, min(1.5, speed * 0.84)) if voice == "santa_claus" else speed
             samples, rate = tts.create(chunk, voice=base_voice, speed=base_speed,
                                        lang=VOICES[voice])
             if rate != 24000:
