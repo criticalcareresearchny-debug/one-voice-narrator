@@ -2,7 +2,7 @@
 
 This Android APK exposes a local app-to-app Android Intent API.
 Other Android apps on the same phone can submit a script, select one of
-the six Kokoro voices, set narration speed and request a callback.
+the seven English voice presets, set narration speed and request a callback.
 The user reviews the script and taps Generate to approve.
 
 Option A: Share text using the Android Share menu, then select One Voice Native.
@@ -12,7 +12,7 @@ EXTERNAL API CONTRACT:
 - Action: com.onevoice.nativeapp.action.GENERATE_NARRATION
 - Target: com.onevoice.nativeapp/com.onevoice.nativeapp.MainActivity
 - com.onevoice.nativeapp.extra.TEXT: String, maximum 50,000 characters
-- com.onevoice.nativeapp.extra.VOICE: String, one of af_heart af_bella am_michael am_fenrir bf_emma bm_george
+- com.onevoice.nativeapp.extra.VOICE: String, one of af_heart af_bella am_michael am_fenrir bf_emma bm_george santa_claus
 - com.onevoice.nativeapp.extra.SPEED: Float between 0.70 and 1.50
 - com.onevoice.nativeapp.extra.FILENAME: String, preferred file name
 - com.onevoice.nativeapp.extra.REQUEST_ID: String, optional correlation ID

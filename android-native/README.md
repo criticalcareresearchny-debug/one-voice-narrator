@@ -6,7 +6,7 @@ One Voice PWA. It does not merely open the website in a WebView.
 ## Why a native build?
 
 - Local Kokoro speech generation keeps narration free, with no character credits.
-- **Six English voices:** Heart, Bella, Michael, Fenrir, Emma and George.
+- **Seven English voices:** Heart, Bella, Michael, Fenrir, Emma, George and Santa Claus.
 - Narration speed **0.70x–1.50x** and automatic chapter splitting.
 - An Android **foreground service** generates audio while you switch apps.
 - A persistent Android notification shows progress and provides a Stop action.

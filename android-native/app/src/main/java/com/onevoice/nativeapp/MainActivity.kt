@@ -73,7 +73,7 @@ class MainActivity : Activity() {
 
         content.addView(text("♫  One Voice", 29f, mint, true))
         content.addView(text("NATIVE NARRATION STUDIO", 12f, mint))
-        content.addView(text("Six natural English voices · local MP3 · background processing", 14f, muted))
+        content.addView(text("Seven English voices · Santa included · local MP3", 14f, muted))
         apiStatus = text("API Connect: Ready — share text from other apps or send a structured Android request.", 13f, mint)
         content.addView(apiStatus, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
 
