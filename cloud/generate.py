@@ -36,8 +36,8 @@ def checked_settings():
     inputs = payload.get("inputs") or {}
     if not isinstance(inputs, dict):
         raise ValueError("Invalid workflow event inputs.")
-    sample = ("Welcome to One Voice. This is a short cloud narration "
-              "demonstration, prepared entirely outside your phone.")
+    sample = ("Ho, ho, ho! Merry Christmas! Santa Claus here, bringing "
+              "warm wishes from the North Pole. Ho, ho, ho!")
     raw = inputs.get("text", "")
     if not raw and os.environ.get("GITHUB_EVENT_NAME") == "push":
         raw = sample
@@ -49,7 +49,8 @@ def checked_settings():
             f"Cloud input is limited to {MAX_SCRIPT_CHARS:,} characters per job. "
             "Split longer work into several jobs."
         )
-    voice = str(inputs.get("voice") or "af_heart")
+    demo_voice = "santa_claus" if os.environ.get("GITHUB_EVENT_NAME") == "push" else "af_heart"
+    voice = str(inputs.get("voice") or demo_voice)
     if voice not in VOICES:
         raise ValueError("Unsupported English narrator.")
     speed = float(inputs.get("speed") or "1.0")
